@@ -17,6 +17,8 @@
 
 ## Architecture
 
+![Agentic GraphRAG architecture](docs/graphics/architecture.svg)
+
 ```mermaid
 flowchart TD
     U[Dashboard / FastAPI] --> A[Role and purpose authorization]
@@ -41,6 +43,8 @@ The native workflow uses `add_edge(['evidence_audit','simulation_audit'], 'evalu
 
 ## Knowledge graph and digital twin
 
+![Temporal audience knowledge graph](docs/graphics/knowledge-graph.svg)
+
 ```mermaid
 flowchart LR
     A[Audience] <--|MEMBER_OF| P[Pseudonymous profile]
@@ -54,6 +58,8 @@ flowchart LR
 ```
 
 Actual `MEMBER_OF` edge direction is profile → audience; the audience retrieval follows incoming edges. Consent is a typed record, not a graph edge. Only consent-eligible profiles contribute to aggregates. Targeting optionally traverses audience ← profile → event → product, then intersects channel consent. The simulation uses initial observed engagement as a proxy. Audience membership itself remains fixed; lifecycle transitions are modeled, not actual future segment memberships.
+
+![Audience lifecycle state transitions](docs/graphics/lifecycle.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -103,7 +109,17 @@ python -m examples.run
 
 No external model, Adobe credentials or database needed. The recorded output is in `examples/sample_result.json`, generated against 600 synthetic profiles; 380 eligible members of the loyal audience. Fourteen days, 500 trials, seed 42, $500 per-scenario contact budget, $120 per conversion and 45% gross margin. All intervention effects are invented assumptions for demonstration.
 
+![Recorded audience intelligence metrics](docs/graphics/audience-metrics.svg)
+
 ![Projected conversion trajectories](docs/graphics/conversion-trajectories.svg)
+
+![Incremental contribution uncertainty](docs/graphics/contribution-uncertainty.svg)
+
+### Illustrative counterfactual calculator
+
+![Static example of the simplified counterfactual calculator](docs/graphics/counterfactual-calculator.svg)
+
+The calculator is an illustrative static equivalent of the interactive example, not the actual Monte Carlo result.
 
 The recommendation is the alternative with highest positive expected incremental contribution, or baseline when none qualifies. This is a model preference, not permission to launch a campaign. Intervals show 5th–95th percentiles of the simulation draws, not statistical confidence intervals. Compare probabilities and quantiles before interpreting expected contribution.
 
@@ -156,6 +172,8 @@ Optional evidence ranking: `LLM_API_KEY`, `LLM_MODEL`, and a trusted `LLM_BASE_U
 | `tests/` | Local and native parity regression tests |
 
 ## Verification
+
+![Historical local test verification](docs/graphics/verification.svg)
 
 ```bash
 python -m pytest -q
