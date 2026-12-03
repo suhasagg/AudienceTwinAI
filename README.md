@@ -137,44 +137,86 @@ node --check web/app.js
 
 See [verification report](docs/VERIFICATION.md) and [production readiness checklist](docs/OPERATIONS.md). Local engine passed 17 tests, with one native LangGraph parity test skipped. Live integrations and deployment are unverified. This is a production-oriented reference implementation, **not a production-certified digital twin or validated causal prediction engine**. Default graph storage is SQLite with typed adjacency lists, not Neo4j. Small-cohort suppression is not differential privacy. No actual profile activation or causal calibration is supplied.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads audience digital twin: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Existing fixed-cohort synthetic lifecycle model with graph-derived eligibility. The following ten diagrams are independent design proposals, not claims of implemented Google connectors or measured performance. Conceptual data inputs: Google Ads audience metadata, GA4 lifecycle aggregates, BigQuery cohort inputs.
 
-Simulate consent-eligible aggregate cohorts; no real activation or calibrated forecast. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Digital twin construction
 
-## Google Ads engineering — detailed visual reference gallery
+![AudienceTwinAI: Digital twin construction](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams describe proposed Google Ads adaptations, not deployed functionality, benchmark results or affiliation.
+**What this graphic shows:** Pin the cohort definition and construct synthetic state counts. Daily transitions are model assumptions, not a live replica of individual Google users.
 
-### End-to-end reference architecture
+**Reading the diagram:** Eligible fixed cohort → lifecycle initialization → intervention schedule → daily transitions → outcome distribution. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Lifecycle state graph
 
-### Typed advertising knowledge graph
+![AudienceTwinAI: Lifecycle state graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**What this graphic shows:** Inactive and engaged states may transition according to configured rates; converted and churned are absorbing. An intervention changes modeled probabilities only.
 
-### Bounded multi-agent reasoning
+**Reading the diagram:** Inactive · Engaged · Converted · Churned · Intervention · Cohort. Links are conceptual associations; use the accompanying text for direction and semantics.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Parallel audit orchestration
 
-### Data ingestion and freshness
+![AudienceTwinAI: Parallel audit orchestration](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**What this graphic shows:** The native workflow explicitly joins both audit outputs before evaluation. A single retry is bounded; failure produces no unverified recommendation.
 
-### Security and human approval
+**Reading the diagram:** Scenario request → graph eligibility / parallel alternative: simulation replay → join → evaluate → report. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Competing transition mechanics
 
-### GraphRAG evaluation and SLO plan
+![AudienceTwinAI: Competing transition mechanics](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![GraphRAG evaluation and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**What this graphic shows:** Each day's competing transitions preserve cohort mass and prevent multiple terminal outcomes per synthetic member. Verify probability sums and non-negative counts.
 
-### Advertising decision walkthrough
+**Reading the diagram:** Inactive → engage or churn → engaged → convert or churn → terminal counts. The flow represents proposed processing or decision dependencies, not external API execution.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Intervention comparison
 
-### Google Cloud deployment blueprint
+![AudienceTwinAI: Intervention comparison](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**What this graphic shows:** Compare hypothetical advertising interventions with the same fixed cohort and parameter draws. Distinguish modeled incremental contribution from measured incrementality.
+
+**Reading the diagram:** No treatment → ad exposure / parallel alternative: discount / parallel alternative: email → common random draws → contribution quantiles. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 06. Privacy and uncertainty audit
+
+![AudienceTwinAI: Privacy and uncertainty audit](docs/graphics/google-ads/06-evaluation.svg)
+
+**What this graphic shows:** Intersect purpose-specific consent and enforce minimum cohort/complement checks. Report uncertain outcomes only at an approved aggregate level.
+
+**Reading the diagram:** Eligible history → latest consent → cohort threshold → budget check → suppress or report. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 07. Audience lifecycle example
+
+![AudienceTwinAI: Audience lifecycle example](docs/graphics/google-ads/07-use-case.svg)
+
+**What this graphic shows:** Illustrate a synthetic campaign's possible lifecycle trajectories. No claim of calibrated conversion probability or real user activation is made.
+
+**Reading the diagram:** Inactive cohort → ad intervention → engaged trajectory → conversion distribution → contribution review. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 08. Google lifecycle data mapping
+
+![AudienceTwinAI: Google lifecycle data mapping](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**What this graphic shows:** A proposed ingestion adapter would use aggregate lifecycle features and consent records supplied by the advertiser. Google reporting does not guarantee access to member-level histories.
+
+**Reading the diagram:** Ads audience metadata → allowed cohort mapping → GA4 aggregate stages → feature snapshots → twin revision. The flow represents proposed processing or decision dependencies, not external API execution.
+
+### 09. Twin calibration gaps
+
+![AudienceTwinAI: Twin calibration gaps](docs/graphics/google-ads/09-domain-controls.svg)
+
+**What this graphic shows:** Fit and validate transition assumptions on appropriately authorized data before relying on forecasts. Synthetic examples are not a production calibration.
+
+**Reading the diagram:** Unknown baseline · Transition uncertainty · Selection bias · Conversion lag · Drift. Links are conceptual associations; use the accompanying text for direction and semantics.
+
+### 10. Twin evaluation plan
+
+![AudienceTwinAI: Twin evaluation plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**What this graphic shows:** Test state transitions, graph eligibility and positive/negative scenario consistency. Record assumptions and seeded fixtures for reproducible audits.
+
+**Reading the diagram:** Mass conservation → seeded replay → terminal absorption → intervention constraints → uncertainty tests. The flow represents proposed processing or decision dependencies, not external API execution.
