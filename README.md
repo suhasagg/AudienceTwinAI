@@ -550,3 +550,83 @@ Independent proposed adaptations; no live access, internal Amazon architecture, 
 **Expected outputs, failure handling and validation:** No observed sales uplift or calibrated forecast.
 
 References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Synthetic streaming discovery and subscription lifecycle twin.** Reuse models.py, graph.py, twin.py, workflow.py and store.py; all lifecycle states and interventions remain synthetic.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Discovery lifecycle state machine
+
+![AudienceTwinAI: Discovery lifecycle state machine](docs/graphics/netflix/01-discovery-lifecycle-state-machine.svg)
+
+**Concept and step-by-step architecture:** Define competing transition probabilities for fixed fictional cohort; engaged/exited terminal states apply within one explicitly bounded experiment window, not lifetime membership behavior.
+
+**Diagram reading guide:** Inactive → Browsing; Inactive → Exited; Browsing → Engaged; Browsing → Exited; Engaged → Population audit; Exited → Population audit. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse twin.py lifecycle state machine with mapped domain states and explicit time window; add title-discovery treatment schema.
+
+**Expected outputs, failure handling and validation:** Test probability bounds and conservation; no actual churn or retention data.
+
+### 02. Notification pacing counterfactual
+
+![AudienceTwinAI: Notification pacing counterfactual](docs/graphics/netflix/02-notification-pacing-counterfactual.svg)
+
+**Concept and step-by-step architecture:** Compare synthetic notification frequencies using shared seed and eligible cohort. Apply explicit fatigue and engagement assumptions with uncertainty.
+
+**Diagram reading guide:** Fixed eligible cohort → No notification; Fixed eligible cohort → Sparse treatment; Fixed eligible cohort → Higher-frequency treatment; No notification → Paired outcomes; Sparse treatment → Paired outcomes; Higher-frequency treatment → Paired outcomes. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse paired intervention simulation; add frequency and fatigue parameters, modeled cost/benefit only when justified; no messaging integration.
+
+**Expected outputs, failure handling and validation:** Identical treatments yield zero delta; no observed causal effect or actual send.
+
+### 03. Eligibility and purpose gate
+
+![AudienceTwinAI: Eligibility and purpose gate](docs/graphics/netflix/03-eligibility-and-purpose-gate.svg)
+
+**Concept and step-by-step architecture:** Apply local synthetic permission and user-selected notification preferences at both event and current time, enforce cohort threshold before returning results.
+
+**Diagram reading guide:** Approved fictional population → Historical eligibility; Approved fictional population → Current preference; Historical eligibility → Eligible cohort; Current preference → Eligible cohort; Eligible cohort → Suppressed output. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse graph.py temporal consent and policy; add explicit notification-purpose metadata and revocation fixtures.
+
+**Expected outputs, failure handling and validation:** Missing grant or too-small population denied; no sensitive trait inference.
+
+### 04. Scenario parameter provenance
+
+![AudienceTwinAI: Scenario parameter provenance](docs/graphics/netflix/04-scenario-parameter-provenance.svg)
+
+**Concept and step-by-step architecture:** Separate observed fixture data from assumed transition effects, normalize time and outcome definitions and review calibration before simulation.
+
+**Diagram reading guide:** Aggregate fictional observations → Compatibility review; Explicit response assumptions → Compatibility review; Compatibility review → Versioned parameters; Versioned parameters → Twin input. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend models.py and store.py with parameter version and provenance; keep illustrative probabilities clearly marked.
+
+**Expected outputs, failure handling and validation:** Reject incompatible windows and unsupported estimates; no Netflix private metrics.
+
+### 05. Twin numerical replay
+
+![AudienceTwinAI: Twin numerical replay](docs/graphics/netflix/05-twin-numerical-replay.svg)
+
+**Concept and step-by-step architecture:** Run numerical replay independently from eligibility audit; wait for both, compare modeled quantities and evidence before returning outcome.
+
+**Diagram reading guide:** Pinned treatment → Replay seeded states; Pinned treatment → Audit consent and evidence; Replay seeded states → Join evaluator; Audit consent and evidence → Join evaluator; Join evaluator → Qualified report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse native workflow.py fan-in and bounded retry; pin all parameters and source revisions.
+
+**Expected outputs, failure handling and validation:** Tampered metrics, missing audit or stale revision yields abstention.
+
+### 06. Subscriber experience sensitivity
+
+![AudienceTwinAI: Subscriber experience sensitivity](docs/graphics/netflix/06-subscriber-experience-sensitivity.svg)
+
+**Concept and step-by-step architecture:** Perturb explicit discovery/notification assumptions, compare modeled outcome and eligibility constraints; quantify conditional ranges rather than actual retention.
+
+**Diagram reading guide:** Synthetic baseline → Lower engagement; Synthetic baseline → Higher fatigue; Synthetic baseline → Different opportunity count; Lower engagement → Conditional outcome range; Higher fatigue → Conditional outcome range; Different opportunity count → Conditional outcome range. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend twin.py sensitivity tests with synthetic pacing opportunities and reviewable response parameters.
+
+**Expected outputs, failure handling and validation:** No calibrated Netflix retention forecast; test population and treatment constraints.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/thinking-fast-slow-for-a-personalized-notification-system-4d89b26525cd). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
