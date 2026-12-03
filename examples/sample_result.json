@@ -1,0 +1,609 @@
+{
+  "audience": "loyal",
+  "label": "Loyal customers",
+  "as_of": "2026-01-01T00:00:00+00:00",
+  "suppressed": false,
+  "eligible_count": 380,
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "affinity",
+      "claim": {
+        "entity": "camera",
+        "label": "Cameras",
+        "kind": "product",
+        "count": 320,
+        "share": 0.8421,
+        "path": "audience <- MEMBER_OF - profile - PERFORMED -> event - ABOUT -> product"
+      }
+    },
+    {
+      "id": "E2",
+      "type": "affinity",
+      "claim": {
+        "entity": "lens",
+        "label": "Lenses",
+        "kind": "product",
+        "count": 127,
+        "share": 0.3342,
+        "path": "audience <- MEMBER_OF - profile - PERFORMED -> event - ABOUT -> product"
+      }
+    },
+    {
+      "id": "E3",
+      "type": "affinity",
+      "claim": {
+        "entity": "bag",
+        "label": "Camera bags",
+        "kind": "product",
+        "count": 55,
+        "share": 0.1447,
+        "path": "audience <- MEMBER_OF - profile - PERFORMED -> event - ABOUT -> product"
+      }
+    },
+    {
+      "id": "E4",
+      "type": "affinity",
+      "claim": {
+        "entity": "spring",
+        "label": "Spring campaign",
+        "kind": "campaign",
+        "count": 80,
+        "share": 0.2105,
+        "path": "audience <- MEMBER_OF - profile - EXPOSED_TO -> campaign"
+      }
+    },
+    {
+      "id": "E5",
+      "type": "affinity",
+      "claim": {
+        "entity": "email",
+        "label": "Email",
+        "kind": "channel",
+        "count": 80,
+        "share": 0.2105,
+        "path": "audience <- MEMBER_OF - profile - EXPOSED_TO -> campaign - ON_CHANNEL -> channel"
+      }
+    },
+    {
+      "id": "E6",
+      "type": "overlap",
+      "claim": {
+        "suppressed": false,
+        "other": "intent",
+        "intersection": 190,
+        "union": 475,
+        "jaccard": 0.4,
+        "only_primary": 190,
+        "only_comparison": 95
+      }
+    }
+  ],
+  "minimum_cohort": 10,
+  "horizon_days": 14,
+  "trials": 500,
+  "seed": 42,
+  "budget": 500.0,
+  "interventions": [
+    {
+      "id": "discount",
+      "label": "10% discount",
+      "channel": "email",
+      "product": null,
+      "engagement_multiplier": 1.15,
+      "conversion_multiplier": 1.35,
+      "churn_multiplier": 1,
+      "contact_cost": 0.25,
+      "discount_fraction": 0.1
+    },
+    {
+      "id": "personalized",
+      "label": "Personalized camera offer",
+      "channel": "email",
+      "product": "camera",
+      "engagement_multiplier": 1.45,
+      "conversion_multiplier": 1.6,
+      "churn_multiplier": 1,
+      "contact_cost": 0.55,
+      "discount_fraction": 0
+    },
+    {
+      "id": "ads",
+      "label": "Paid advertising",
+      "channel": "advertising",
+      "product": null,
+      "engagement_multiplier": 1.4,
+      "conversion_multiplier": 1.25,
+      "churn_multiplier": 1,
+      "contact_cost": 2.5,
+      "discount_fraction": 0
+    }
+  ],
+  "assumptions": {
+    "daily_engage": 0.12,
+    "daily_convert": 0.045,
+    "daily_churn": 0.012,
+    "daily_disengage": 0.03,
+    "uncertainty": 0.2,
+    "revenue_per_conversion": 120,
+    "gross_margin": 0.45
+  },
+  "scenarios": {
+    "baseline": {
+      "population": 380,
+      "states": {
+        "inactive": {
+          "mean": 42.744,
+          "p05": 29.0,
+          "p95": 57.0
+        },
+        "engaged": {
+          "mean": 146.44,
+          "p05": 124.0,
+          "p95": 170.0
+        },
+        "converted": {
+          "mean": 144.206,
+          "p05": 118.0,
+          "p95": 171.05
+        },
+        "churned": {
+          "mean": 46.61,
+          "p05": 34.0,
+          "p95": 62.0
+        }
+      },
+      "conversion_rate": {
+        "mean": 0.3795,
+        "p05": 0.3105,
+        "p95": 0.4501
+      },
+      "revenue": {
+        "mean": 17304.72,
+        "p05": 14160.0,
+        "p95": 20526.0
+      },
+      "contribution": {
+        "mean": 7787.124,
+        "p05": 6372.0,
+        "p95": 9236.7
+      },
+      "contact_cost": 0,
+      "timeline": [
+        {
+          "day": 1,
+          "mean_converted": 15.412,
+          "mean_churned": 4.612,
+          "mean_engaged": 320.536,
+          "mean_inactive": 39.44
+        },
+        {
+          "day": 2,
+          "mean_converted": 29.678,
+          "mean_churned": 8.852,
+          "mean_engaged": 297.868,
+          "mean_inactive": 43.602
+        },
+        {
+          "day": 3,
+          "mean_converted": 43.026,
+          "mean_churned": 12.886,
+          "mean_engaged": 277.72,
+          "mean_inactive": 46.368
+        },
+        {
+          "day": 4,
+          "mean_converted": 55.672,
+          "mean_churned": 16.812,
+          "mean_engaged": 259.238,
+          "mean_inactive": 48.278
+        },
+        {
+          "day": 5,
+          "mean_converted": 67.138,
+          "mean_churned": 20.63,
+          "mean_engaged": 242.804,
+          "mean_inactive": 49.428
+        },
+        {
+          "day": 6,
+          "mean_converted": 77.868,
+          "mean_churned": 24.19,
+          "mean_engaged": 228.072,
+          "mean_inactive": 49.87
+        },
+        {
+          "day": 7,
+          "mean_converted": 88.07,
+          "mean_churned": 27.472,
+          "mean_engaged": 214.638,
+          "mean_inactive": 49.82
+        },
+        {
+          "day": 8,
+          "mean_converted": 97.424,
+          "mean_churned": 30.55,
+          "mean_engaged": 202.712,
+          "mean_inactive": 49.314
+        },
+        {
+          "day": 9,
+          "mean_converted": 106.436,
+          "mean_churned": 33.6,
+          "mean_engaged": 191.146,
+          "mean_inactive": 48.818
+        },
+        {
+          "day": 10,
+          "mean_converted": 114.854,
+          "mean_churned": 36.414,
+          "mean_engaged": 180.826,
+          "mean_inactive": 47.906
+        },
+        {
+          "day": 11,
+          "mean_converted": 122.668,
+          "mean_churned": 39.224,
+          "mean_engaged": 171.43,
+          "mean_inactive": 46.678
+        },
+        {
+          "day": 12,
+          "mean_converted": 130.156,
+          "mean_churned": 41.822,
+          "mean_engaged": 162.406,
+          "mean_inactive": 45.616
+        },
+        {
+          "day": 13,
+          "mean_converted": 137.422,
+          "mean_churned": 44.262,
+          "mean_engaged": 154.214,
+          "mean_inactive": 44.102
+        },
+        {
+          "day": 14,
+          "mean_converted": 144.206,
+          "mean_churned": 46.61,
+          "mean_engaged": 146.44,
+          "mean_inactive": 42.744
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "discount",
+        "label": "10% discount",
+        "status": "simulated",
+        "eligible_target": 310,
+        "metrics": {
+          "population": 380,
+          "states": {
+            "inactive": {
+              "mean": 35.54,
+              "p05": 24.0,
+              "p95": 47.0
+            },
+            "engaged": {
+              "mean": 127.372,
+              "p05": 103.0,
+              "p95": 152.05
+            },
+            "converted": {
+              "mean": 172.914,
+              "p05": 143.95,
+              "p95": 204.0
+            },
+            "churned": {
+              "mean": 44.174,
+              "p05": 32.0,
+              "p95": 59.0
+            }
+          },
+          "conversion_rate": {
+            "mean": 0.455,
+            "p05": 0.3788,
+            "p95": 0.5368
+          },
+          "revenue": {
+            "mean": 18998.64,
+            "p05": 15802.2,
+            "p95": 22441.2
+          },
+          "contribution": {
+            "mean": 7508.816,
+            "p05": 6222.2,
+            "p95": 8880.8
+          },
+          "contact_cost": 77.5,
+          "timeline": [
+            {
+              "day": 1,
+              "mean_converted": 19.604,
+              "mean_churned": 4.52,
+              "mean_engaged": 317.106,
+              "mean_inactive": 38.77
+            },
+            {
+              "day": 2,
+              "mean_converted": 37.44,
+              "mean_churned": 8.942,
+              "mean_engaged": 291.396,
+              "mean_inactive": 42.222
+            },
+            {
+              "day": 3,
+              "mean_converted": 53.688,
+              "mean_churned": 13.052,
+              "mean_engaged": 268.872,
+              "mean_inactive": 44.388
+            },
+            {
+              "day": 4,
+              "mean_converted": 68.868,
+              "mean_churned": 16.696,
+              "mean_engaged": 248.918,
+              "mean_inactive": 45.518
+            },
+            {
+              "day": 5,
+              "mean_converted": 82.926,
+              "mean_churned": 20.398,
+              "mean_engaged": 230.63,
+              "mean_inactive": 46.046
+            },
+            {
+              "day": 6,
+              "mean_converted": 96.046,
+              "mean_churned": 23.766,
+              "mean_engaged": 214.464,
+              "mean_inactive": 45.724
+            },
+            {
+              "day": 7,
+              "mean_converted": 108.198,
+              "mean_churned": 27.032,
+              "mean_engaged": 199.412,
+              "mean_inactive": 45.358
+            },
+            {
+              "day": 8,
+              "mean_converted": 119.374,
+              "mean_churned": 30.012,
+              "mean_engaged": 186.304,
+              "mean_inactive": 44.31
+            },
+            {
+              "day": 9,
+              "mean_converted": 129.75,
+              "mean_churned": 32.71,
+              "mean_engaged": 174.458,
+              "mean_inactive": 43.082
+            },
+            {
+              "day": 10,
+              "mean_converted": 139.632,
+              "mean_churned": 35.258,
+              "mean_engaged": 163.292,
+              "mean_inactive": 41.818
+            },
+            {
+              "day": 11,
+              "mean_converted": 148.566,
+              "mean_churned": 37.574,
+              "mean_engaged": 153.418,
+              "mean_inactive": 40.442
+            },
+            {
+              "day": 12,
+              "mean_converted": 157.248,
+              "mean_churned": 39.958,
+              "mean_engaged": 144.148,
+              "mean_inactive": 38.646
+            },
+            {
+              "day": 13,
+              "mean_converted": 165.376,
+              "mean_churned": 42.144,
+              "mean_engaged": 135.388,
+              "mean_inactive": 37.092
+            },
+            {
+              "day": 14,
+              "mean_converted": 172.914,
+              "mean_churned": 44.174,
+              "mean_engaged": 127.372,
+              "mean_inactive": 35.54
+            }
+          ]
+        },
+        "incremental_contribution": {
+          "mean": -278.308,
+          "p05": -1363.0,
+          "p95": 852.8
+        },
+        "probability_positive": 0.354,
+        "mean_incremental_conversions": 28.708
+      },
+      {
+        "id": "personalized",
+        "label": "Personalized camera offer",
+        "status": "simulated",
+        "eligible_target": 259,
+        "metrics": {
+          "population": 380,
+          "states": {
+            "inactive": {
+              "mean": 32.352,
+              "p05": 22.0,
+              "p95": 44.0
+            },
+            "engaged": {
+              "mean": 119.552,
+              "p05": 95.95,
+              "p95": 146.0
+            },
+            "converted": {
+              "mean": 185.496,
+              "p05": 158.0,
+              "p95": 212.0
+            },
+            "churned": {
+              "mean": 42.6,
+              "p05": 30.95,
+              "p95": 55.0
+            }
+          },
+          "conversion_rate": {
+            "mean": 0.4881,
+            "p05": 0.4158,
+            "p95": 0.5579
+          },
+          "revenue": {
+            "mean": 22259.52,
+            "p05": 18960.0,
+            "p95": 25440.0
+          },
+          "contribution": {
+            "mean": 9874.334,
+            "p05": 8389.55,
+            "p95": 11305.55
+          },
+          "contact_cost": 142.45,
+          "timeline": [
+            {
+              "day": 1,
+              "mean_converted": 22.192,
+              "mean_churned": 4.54,
+              "mean_engaged": 314.092,
+              "mean_inactive": 39.176
+            },
+            {
+              "day": 2,
+              "mean_converted": 42.304,
+              "mean_churned": 8.684,
+              "mean_engaged": 286.332,
+              "mean_inactive": 42.68
+            },
+            {
+              "day": 3,
+              "mean_converted": 60.628,
+              "mean_churned": 12.672,
+              "mean_engaged": 262.432,
+              "mean_inactive": 44.268
+            },
+            {
+              "day": 4,
+              "mean_converted": 76.91,
+              "mean_churned": 16.44,
+              "mean_engaged": 241.464,
+              "mean_inactive": 45.186
+            },
+            {
+              "day": 5,
+              "mean_converted": 92.376,
+              "mean_churned": 19.836,
+              "mean_engaged": 222.734,
+              "mean_inactive": 45.054
+            },
+            {
+              "day": 6,
+              "mean_converted": 106.276,
+              "mean_churned": 22.986,
+              "mean_engaged": 206.576,
+              "mean_inactive": 44.162
+            },
+            {
+              "day": 7,
+              "mean_converted": 119.384,
+              "mean_churned": 25.994,
+              "mean_engaged": 191.384,
+              "mean_inactive": 43.238
+            },
+            {
+              "day": 8,
+              "mean_converted": 131.2,
+              "mean_churned": 28.914,
+              "mean_engaged": 177.678,
+              "mean_inactive": 42.208
+            },
+            {
+              "day": 9,
+              "mean_converted": 142.044,
+              "mean_churned": 31.55,
+              "mean_engaged": 165.81,
+              "mean_inactive": 40.596
+            },
+            {
+              "day": 10,
+              "mean_converted": 152.042,
+              "mean_churned": 34.036,
+              "mean_engaged": 155.148,
+              "mean_inactive": 38.774
+            },
+            {
+              "day": 11,
+              "mean_converted": 161.252,
+              "mean_churned": 36.384,
+              "mean_engaged": 145.116,
+              "mean_inactive": 37.248
+            },
+            {
+              "day": 12,
+              "mean_converted": 169.868,
+              "mean_churned": 38.582,
+              "mean_engaged": 135.902,
+              "mean_inactive": 35.648
+            },
+            {
+              "day": 13,
+              "mean_converted": 177.992,
+              "mean_churned": 40.702,
+              "mean_engaged": 127.26,
+              "mean_inactive": 34.046
+            },
+            {
+              "day": 14,
+              "mean_converted": 185.496,
+              "mean_churned": 42.6,
+              "mean_engaged": 119.552,
+              "mean_inactive": 32.352
+            }
+          ]
+        },
+        "incremental_contribution": {
+          "mean": 2087.21,
+          "p05": 934.85,
+          "p95": 3208.25
+        },
+        "probability_positive": 0.99,
+        "mean_incremental_conversions": 41.29
+      },
+      {
+        "id": "ads",
+        "label": "Paid advertising",
+        "status": "blocked",
+        "reason": "contact cost exceeds scenario budget"
+      }
+    ]
+  },
+  "recommended_scenario": "personalized",
+  "evaluation_passed": true,
+  "attempts": 1,
+  "activation_allowed": false,
+  "currency": "USD",
+  "model": "aggregate-markov-v1",
+  "limitations": [
+    "User-supplied transition and treatment assumptions; no causal calibration.",
+    "P05/P95 are simulation quantiles, not statistical confidence intervals.",
+    "Shared parameter draws; independent process noise across scenarios.",
+    "Lifecycle states are synthetic, not actual CDP audience membership forecasts.",
+    "Targeting is fixed at simulation start; contact cost is charged once.",
+    "No individual export or automatic activation."
+  ],
+  "engine": "local",
+  "advisory": {
+    "mode": "deterministic",
+    "selected_evidence": []
+  }
+}
