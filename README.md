@@ -136,3 +136,9 @@ node --check web/app.js
 ```
 
 See [verification report](docs/VERIFICATION.md) and [production readiness checklist](docs/OPERATIONS.md). Local engine passed 17 tests, with one native LangGraph parity test skipped. Live integrations and deployment are unverified. This is a production-oriented reference implementation, **not a production-certified digital twin or validated causal prediction engine**. Default graph storage is SQLite with typed adjacency lists, not Neo4j. Small-cohort suppression is not differential privacy. No actual profile activation or causal calibration is supplied.
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads audience digital twin: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Simulate consent-eligible aggregate cohorts; no real activation or calibrated forecast. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
