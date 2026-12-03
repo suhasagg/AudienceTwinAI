@@ -470,3 +470,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No calibrated forecast or empirical uplift; report model assumptions and limits.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+Synthetic retail lifecycle using models.py, graph.py, twin.py, workflow.py and store.py; no exported shopper histories.
+
+Independent proposed adaptations; no live access, internal Amazon architecture, production certification or measured outcomes. Confirm permissions, API version, data terms and marketplace before implementation.
+
+### 01. Retail lifecycle transition
+
+![AudienceTwinAI: Retail lifecycle transition](docs/graphics/amazon-aws/01-retail-lifecycle-transition.svg)
+
+**Concept and step-by-step workflow:** Simulate competing daily transitions under fixed population; converted/churned states absorb.
+
+**Diagram reading guide:** Inactive → Exploring; Inactive → Churned; Exploring → Converted; Exploring → Churned; Converted → Population audit; Churned → Population audit. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse twin.py state machine; add hypothetical retail exploration treatment parameters.
+
+**Expected outputs, failure handling and validation:** Verify state conservation and valid probabilities.
+
+### 02. Ad treatment alternatives
+
+![AudienceTwinAI: Ad treatment alternatives](docs/graphics/amazon-aws/02-ad-treatment-alternatives.svg)
+
+**Concept and step-by-step workflow:** Compare scenarios using identical seed and budget; report modeled contribution distributions.
+
+**Diagram reading guide:** Fixed cohort → No treatment; Fixed cohort → Sponsored exposure; Fixed cohort → Display exposure; No treatment → Paired comparison; Sponsored exposure → Paired comparison; Display exposure → Paired comparison. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse paired simulation and models.py intervention contract; label all parameter assumptions.
+
+**Expected outputs, failure handling and validation:** Same treatment yields zero delta; no real exposure.
+
+### 03. Aggregate calibration boundary
+
+![AudienceTwinAI: Aggregate calibration boundary](docs/graphics/amazon-aws/03-aggregate-calibration-boundary.svg)
+
+**Concept and step-by-step workflow:** Normalize allowed aggregates and document suppression; review assumptions rather than infer causal transition probabilities.
+
+**Diagram reading guide:** AMC aggregate → Metric alignment; Retailer aggregate → Metric alignment; Metric alignment → Assumption review; Assumption review → Synthetic input. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Add read-only source adapter before store.py snapshot import; retain observed versus modeled types.
+
+**Expected outputs, failure handling and validation:** Reject grain mismatch and suppressed data.
+
+### 04. Cohort consent checks
+
+![AudienceTwinAI: Cohort consent checks](docs/graphics/amazon-aws/04-cohort-consent-checks.svg)
+
+**Concept and step-by-step workflow:** Intersect local temporal consent; for aggregate sources require explicit eligibility contract.
+
+**Diagram reading guide:** Local authorized cohort → Historical permission; Local authorized cohort → Current permission; Historical permission → Eligible set; Current permission → Eligible set; Eligible set → Suppressed result. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse graph.py temporal policy and minimum cohort checks.
+
+**Expected outputs, failure handling and validation:** Test revocation and undersized output.
+
+### 05. Twin replay barrier
+
+![AudienceTwinAI: Twin replay barrier](docs/graphics/amazon-aws/05-twin-replay-barrier.svg)
+
+**Concept and step-by-step workflow:** Run numeric replay and evidence audit independently, join and validate metrics before narrative.
+
+**Diagram reading guide:** Pinned scenario → Numerical replay; Pinned scenario → Evidence audit; Numerical replay → Evaluator; Evidence audit → Evaluator; Evaluator → Cited report. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse workflow.py barrier; pin source and parameter revisions.
+
+**Expected outputs, failure handling and validation:** Tampering or missing audit yields abstention.
+
+### 06. Retail twin sensitivity
+
+![AudienceTwinAI: Retail twin sensitivity](docs/graphics/amazon-aws/06-retail-twin-sensitivity.svg)
+
+**Concept and step-by-step workflow:** Perturb declared retail assumptions and compare conditional modeled contribution ranges.
+
+**Diagram reading guide:** Baseline → Lower response; Baseline → Stock constraint; Baseline → Higher returns; Lower response → Uncertainty report; Stock constraint → Uncertainty report; Higher returns → Uncertainty report. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend existing stress tests with hypothetical inventory and return economics.
+
+**Expected outputs, failure handling and validation:** No observed sales uplift or calibrated forecast.
+
+References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
