@@ -287,3 +287,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Gate release on conservation, deterministic replay, consent refusal and aggregate privacy; no empirical lift claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta audience lifecycle digital twin.** Reuse models.py, graph.py, twin.py, workflow.py and store.py. Meta ad exposure, Messenger inquiry and hypothetical offers are synthetic interventions; no member-level platform export or real activation.
+
+All diagrams are independent proposed adaptations, not live Meta integrations, internal Meta architecture, official affiliation or measured outcomes. Verify API version, app review, permissions and platform terms before implementation.
+
+### 01. Lifecycle transition graph
+
+![AudienceTwinAI: Lifecycle transition graph](docs/graphics/meta-facebook/01-lifecycle-transition-graph.svg)
+
+**Concept and step-by-step workflow:** Simulate competing transitions daily from eligible inactive/engaged states. Converted and churned are absorbing; consent controls eligibility for hypothetical exposure.
+
+**Diagram reading guide:** Inactive cohort → Engaged cohort; Inactive cohort → Churned cohort; Engaged cohort → Converted cohort; Engaged cohort → Churned cohort; Ad exposure assumption → Engaged cohort; Consent record → Ad exposure assumption. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse twin.py fixed-cohort state machine; add approved Meta channel labels and explicit treatment parameters.
+
+**Expected outputs, failure handling and validation:** Test population conservation and probability sums; exposure association does not establish causal transition.
+
+### 02. Paired click-to-message treatment
+
+![AudienceTwinAI: Paired click-to-message treatment](docs/graphics/meta-facebook/02-paired-click-to-message-treatment.svg)
+
+**Concept and step-by-step workflow:** Compare baseline and synthetic treatment using common seed and parameter draws; model engagement and conversion transitions without sending messages.
+
+**Diagram reading guide:** Fixed eligible cohort → No treatment; Fixed eligible cohort → Hypothetical message-ad treatment; No treatment → Incremental contribution distribution; Hypothetical message-ad treatment → Incremental contribution distribution. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Extend intervention contract in models.py with proposed click-to-message cost and response assumptions; reuse twin.py replay.
+
+**Expected outputs, failure handling and validation:** Identical treatment gives zero delta; modeled contribution is not observed business outcome.
+
+### 03. Consent and exposure window
+
+![AudienceTwinAI: Consent and exposure window](docs/graphics/meta-facebook/03-consent-and-exposure-window.svg)
+
+**Concept and step-by-step workflow:** At simulation start, intersect historical/current permissions; enforce purpose and cohort threshold before exposing aggregate results.
+
+**Diagram reading guide:** Cohort enrollment → Historical purpose check → Current consent check → Synthetic exposure → Aggregate suppression. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse graph.py temporal eligibility and minimum-cohort checks; source consent from authorized first-party systems.
+
+**Expected outputs, failure handling and validation:** Test revocation and missing consent; deny undersized or disallowed cohort.
+
+### 04. Intervention comparison tree
+
+![AudienceTwinAI: Intervention comparison tree](docs/graphics/meta-facebook/04-intervention-comparison-tree.svg)
+
+**Concept and step-by-step workflow:** Run hypothetical alternatives under equal budget and shared cohort; compare conversion and contribution quantiles, not actual campaign ranking.
+
+**Diagram reading guide:** Eligible cohort → Feed ad scenario; Eligible cohort → Reels ad scenario; Eligible cohort → Message-ad scenario; Feed ad scenario → Rank reviewed outcomes; Reels ad scenario → Rank reviewed outcomes; Message-ad scenario → Rank reviewed outcomes. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse twin.py multi-intervention capability; map approved placement labels to explicit response distributions.
+
+**Expected outputs, failure handling and validation:** Validate shared baseline, identical seeds and budget conservation; no live delivery.
+
+### 05. Meta measurement input boundary
+
+![AudienceTwinAI: Meta measurement input boundary](docs/graphics/meta-facebook/05-meta-measurement-input-boundary.svg)
+
+**Concept and step-by-step workflow:** Retrieve permitted reporting metrics and approved cohort features separately, reconcile date and attribution definitions, then import typed synthetic scenario inputs.
+
+**Diagram reading guide:** Ad-set aggregate reports → Authorized cohort summaries → Explicit source mapping → Versioned graph → Synthetic twin. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Add read-only Marketing API adapter parallel to adobe.py and preserve store.py atomic revisions.
+
+**Expected outputs, failure handling and validation:** Reject identity-level join, missing mapping and incompatible grain; no real Meta audience membership access.
+
+### 06. Twin replay fan-in
+
+![AudienceTwinAI: Twin replay fan-in](docs/graphics/meta-facebook/06-twin-replay-fan-in.svg)
+
+**Concept and step-by-step workflow:** Run evidence checks and numerical replay independently, wait for both, compare metrics and citations, then synthesize.
+
+**Diagram reading guide:** Pinned scenario → Evidence audit; Pinned scenario → Simulation audit; Evidence audit → Evaluator and synthesis; Simulation audit → Evaluator and synthesis. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse workflow.py native fan-in and bounded retry; pin report revision and seed before dispatch.
+
+**Expected outputs, failure handling and validation:** Tampered metric, stale revision or missing audit yields abstention after bounded retry.
+
+### 07. Uncertainty and financial outputs
+
+![AudienceTwinAI: Uncertainty and financial outputs](docs/graphics/meta-facebook/07-uncertainty-and-financial-outputs.svg)
+
+**Concept and step-by-step workflow:** Compute per-draw modeled outcomes and report uncertainty intervals and assumptions. Separate campaign report observations from simulated figures.
+
+**Diagram reading guide:** Independent evaluation dimensions: Lifecycle trajectory; Conversion quantile; Spend assumption; Contribution quantile; Positive-draw fraction; Sensitivity. No measured values are implied.
+
+**How to adapt the current repository:** Reuse financial estimation in twin.py; add source/assumption labels and Meta placement scenario breakdown.
+
+**Expected outputs, failure handling and validation:** Test quantile order and replay; no causal lift or calibrated forecast claim.
+
+### 08. Lifecycle twin validation
+
+![AudienceTwinAI: Lifecycle twin validation](docs/graphics/meta-facebook/08-lifecycle-twin-validation.svg)
+
+**Concept and step-by-step workflow:** Use synthetic populations and treatment fixtures, test state conservation, eligible cohort and budget checks, compare replay output.
+
+**Diagram reading guide:** Independent evaluation dimensions: Absorbing states; Zero treatment; Consent revocation; Budget cap; Cohort threshold; Deterministic replay. No measured values are implied.
+
+**How to adapt the current repository:** Extend tests with mocked Meta reporting inputs and intervention assumptions; optional model only ranks evidence.
+
+**Expected outputs, failure handling and validation:** Gate on deterministic numeric replay and privacy refusal; no measured performance.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
