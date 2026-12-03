@@ -141,6 +141,12 @@ See [verification report](docs/VERIFICATION.md) and [production readiness checkl
 
 Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with competing daily transitions, parameter uncertainty and consent checks. Google Ads exposure is a proposed intervention input, not a live activation. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse models.py, graph.py, twin.py, workflow.py and store.py. Add a Google reporting adapter and explicit aggregate cohort/response-parameter mappings. Keep synthetic lifecycle state transitions and all activation disabled.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Lifecycle state machine
 
 ![AudienceTwinAI: Lifecycle state machine](docs/graphics/google-ads/01-system-architecture.svg)
@@ -148,6 +154,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 **Concept and architecture.** Converted and churned are absorbing terminal states; daily transitions compete.
 
 **How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Inactive; Engaged; Converted; Churned.
+
+**Step-by-step workflow:** Initialize an eligible fixed cohort; each day draw competing transition probabilities from inactive or engaged into other states. Converted/churned remain terminal and daily population totals remain conserved.
+
+**How to adapt the current repository:** Reuse twin.py transition engine; represent hypothetical Ads exposure as a bounded intervention with explicit parameters, not user-level tracking.
+
+**Outputs, failure handling and validation:** Test absorbing states, probability sum limits and population conservation under every treatment.
 
 ### 02. Paired treatment simulation
 
@@ -157,6 +169,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Fixed cohort + seed; No-treatment baseline; Hypothetical ad exposure; Paired contribution delta.
 
+**Step-by-step workflow:** Create paired no-treatment and treatment runs with shared cohort, seed and parameter draws. Compute contribution differences per draw and summarize quantiles.
+
+**How to adapt the current repository:** Reuse twin.py's seeded simulation; extend models.py intervention channel metadata and add calibrated parameter source IDs only when supported.
+
+**Outputs, failure handling and validation:** Check identical intervention yields zero delta and all runs replay with the same input and seed.
+
 ### 03. Time-varying consent
 
 ![AudienceTwinAI: Time-varying consent](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -164,6 +182,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 **Concept and architecture.** Intersect past and present permissions; missing consent denies eligibility.
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Cohort enrollment; Event-time consent; Current consent; Eligible intersection; Suppress small groups.
+
+**Step-by-step workflow:** Evaluate consent at observation time and current time; intersect permissions, derive cohort size, suppress small groups and complements.
+
+**How to adapt the current repository:** Reuse graph.py consent-aware traversal and models.py contracts; ingest consent from approved first-party systems, never from a campaign label.
+
+**Outputs, failure handling and validation:** Test revocation after observation, missing consent and undersized cohort; deny before simulation.
 
 ### 04. Temporal graph projection
 
@@ -173,6 +197,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 
 **How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Audience; Pseudonymous cohort; Product event; Campaign exposure; Consent version; Lifecycle state.
 
+**Step-by-step workflow:** Map audience, cohort, product event, campaign exposure and consent records to typed temporal edges. Pin the snapshot used to construct the cohort.
+
+**How to adapt the current repository:** Extend graph.py and store.py with proposed source-qualified campaign metadata and aggregate exposure measurements. No member-level Ads export is assumed.
+
+**Outputs, failure handling and validation:** Reject cross-tenant edges, invalid dates and unknown mappings; return source revision for every cohort input.
+
 ### 05. Simulation fan-in
 
 ![AudienceTwinAI: Simulation fan-in](docs/graphics/google-ads/05-governance.svg)
@@ -180,6 +210,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 **Concept and architecture.** Both branches must complete; replay validates numeric output before optional evidence ranking.
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Pinned snapshot; Evidence audit; Simulation replay; Join + evaluator.
+
+**Step-by-step workflow:** Supervisor dispatches evidence audit and simulation replay independently. Join waits for both typed results, then evaluator compares counts and simulated metrics before synthesis.
+
+**How to adapt the current repository:** Reuse existing workflow.py fan-in and single retry; Google adapter data must be frozen before branching so both use identical evidence.
+
+**Outputs, failure handling and validation:** Simulate slow/missing audit, stale data and altered numeric results; abstain on repeated failure.
 
 ### 06. Budget and eligibility gate
 
@@ -189,6 +225,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Candidate intervention; Purpose check; Cohort threshold; Budget cap; Accept or reject.
 
+**Step-by-step workflow:** Validate requested treatment channel, current purpose, cohort thresholds and budget before generating exposure. Rejected requests do not enter simulator.
+
+**How to adapt the current repository:** Reuse models.py input checks and twin.py eligibility/budget logic; add channel-specific spend and currency mapping for Google scenarios.
+
+**Outputs, failure handling and validation:** Verify cap violations, disallowed channel and minimum complement all fail without partial plan publication.
+
 ### 07. Uncertainty report
 
 ![AudienceTwinAI: Uncertainty report](docs/graphics/google-ads/07-use-case.svg)
@@ -196,6 +238,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 **Concept and architecture.** All reported quantities are model outputs, not observed lift or calibrated predictions.
 
 **How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Conversion quantiles; Contribution quantiles; Positive-draw fraction; Assumption sensitivity; Baseline trajectory; Treatment trajectory.
+
+**Step-by-step workflow:** For each Monte Carlo draw calculate conversion, revenue and incremental contribution. Summarize quantiles and positive-draw fraction; contrast baseline and treatment curves.
+
+**How to adapt the current repository:** Reuse twin.py financial model; expose explicit assumptions and uncertainty bounds alongside aggregate Ads reference metrics.
+
+**Outputs, failure handling and validation:** Test quantile order, reproducibility and no claims of calibrated forecast or observed causal lift.
 
 ### 08. Google data boundary
 
@@ -205,6 +253,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 
 **How to read it.** The rows separate source inputs from proposed normalization and analysis outputs. Components: Ads metadata; GA4 aggregates; BigQuery cohort table; Explicit mapping; Synthetic twin; Read-only report.
 
+**Step-by-step workflow:** Read allowed Ads metadata and GA4 aggregate outcomes; map them through authorized cohort-level keys into BigQuery-staged features and a synthetic snapshot.
+
+**How to adapt the current repository:** Add a Google read-only adapter parallel to adobe.py. Preserve metric grain and timestamps; do not infer cross-device or individual identity matching.
+
+**Outputs, failure handling and validation:** Test incompatible dimensions, missing cohort mapping and quota failures; do not advance revision on incomplete ingestion.
+
 ### 09. Intervention comparison
 
 ![AudienceTwinAI: Intervention comparison](docs/graphics/google-ads/09-domain-controls.svg)
@@ -213,6 +267,12 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Eligible cohort; Discount offer; Email treatment; Advertising treatment; Rank modeled contribution.
 
+**Step-by-step workflow:** Compare discount, email and hypothetical advertising interventions under the same cohort, budget and seed. Rank modeled contribution while retaining uncertainty.
+
+**How to adapt the current repository:** Reuse existing intervention types and simulator; add channel-specific assumptions and explicit cost sources for Google media.
+
+**Outputs, failure handling and validation:** Ensure no-treatment baseline is common and no plan can be exported as a real ad activation.
+
 ### 10. Twin validation
 
 ![AudienceTwinAI: Twin validation](docs/graphics/google-ads/10-domain-validation.svg)
@@ -220,3 +280,10 @@ Temporal audience lifecycle twin. Native workflow simulates fixed cohorts with c
 **Concept and architecture.** Verify reproducibility, lifecycle conservation and suppression before use.
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Fixed seed; Zero treatment; Absorbing states; Consent revocation; Replay and audit.
+
+**Step-by-step workflow:** Build fixtures for exact transitions, zero treatment, consent revocation, budget limits and minimum cohort size. Replay native and local engines.
+
+**How to adapt the current repository:** Expand tests with mocked Google reports and cohort mapping contracts; test numerical replay independently of optional LLM evidence selection.
+
+**Outputs, failure handling and validation:** Gate release on conservation, deterministic replay, consent refusal and aggregate privacy; no empirical lift claimed.
+
