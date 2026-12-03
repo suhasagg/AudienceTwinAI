@@ -19,25 +19,7 @@
 
 ![Agentic GraphRAG architecture](docs/graphics/architecture.svg)
 
-```mermaid
-flowchart TD
-    U[Dashboard / FastAPI] --> A[Role and purpose authorization]
-    A --> G[Versioned tenant graph snapshot]
-    G --> S[LangGraph supervisor]
-    S --> R[GraphRAG retrieval subgraph]
-    R --> C[Consent and budget filtered cohort context]
-    C --> M[Monte Carlo simulation subgraph]
-    M --> E[Evidence replay subgraph]
-    M --> V[Simulation replay subgraph]
-    E --> J[Evaluation join]
-    V --> J
-    J -->|One retry| S
-    J -->|Repeated failure| F[Fail closed]
-    J -->|Pass| Y[Aggregate synthesis and optional evidence selection]
-    Y --> H[Revision validation and audit digest]
-    H --> D[Aggregate dashboard: no activation]
-    X[Adobe segment metadata API] -. Separate read-only interface .-> U
-```
+[Editable diagram sources](docs/diagram-sources.md)
 
 The native workflow uses `add_edge(['evidence_audit','simulation_audit'], 'evaluate')` so evaluation waits for both specialists. Narrow subgraph output schemas prevent shared-state write conflicts. The native dependency is optional; local mode executes the same functions serially. The supervisor is a bounded fixed-plan coordinator, not an unrestricted autonomous LLM planner.
 
@@ -45,34 +27,9 @@ The native workflow uses `add_edge(['evidence_audit','simulation_audit'], 'evalu
 
 ![Temporal audience knowledge graph](docs/graphics/knowledge-graph.svg)
 
-```mermaid
-flowchart LR
-    A[Audience] <--|MEMBER_OF| P[Pseudonymous profile]
-    P -->|PERFORMED| E[Behavioral event]
-    E -->|ABOUT| Q[Product]
-    P -->|EXPOSED_TO| C[Campaign]
-    C -->|ON_CHANNEL| H[Channel]
-    C -->|PROMOTES| Q
-    Q -->|RELATED_TO| T[Related product]
-    P -. Profile reference .-> V[Temporal consent record]
-```
-
 Actual `MEMBER_OF` edge direction is profile → audience; the audience retrieval follows incoming edges. Consent is a typed record, not a graph edge. Only consent-eligible profiles contribute to aggregates. Targeting optionally traverses audience ← profile → event → product, then intersects channel consent. The simulation uses initial observed engagement as a proxy. Audience membership itself remains fixed; lifecycle transitions are modeled, not actual future segment memberships.
 
 ![Audience lifecycle state transitions](docs/graphics/lifecycle.svg)
-
-```mermaid
-stateDiagram-v2
-    [*] --> Inactive
-    [*] --> Engaged
-    Inactive --> Engaged: engage
-    Engaged --> Inactive: disengage
-    Inactive --> Churned: churn
-    Engaged --> Churned: churn
-    Engaged --> Converted: convert
-    Converted --> [*]
-    Churned --> [*]
-```
 
 Each day uses start-of-day population counts. Churn is sampled first; surviving inactive members may engage, surviving engaged members may convert, then remaining engaged members may disengage. Terminal states are absorbing. All trials conserve population. Rates are sampled around the supplied assumptions per trial and clipped to [0,1]. Scenarios share parameter draws but have independent process noise. No treatment outcome is learned from the graph. Rates, multipliers, prices, contact costs and margin are explicit assumptions, not estimates from customer data. All currency values are USD.
 
