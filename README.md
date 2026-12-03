@@ -171,9 +171,6 @@ Optional evidence ranking: `LLM_API_KEY`, `LLM_MODEL`, and a trusted `LLM_BASE_U
 | `examples/` | Standalone run and recorded results |
 | `tests/` | Local and native parity regression tests |
 
-## Verification
-
-![Historical local test verification](docs/graphics/verification.svg)
 
 ```bash
 python -m pytest -q
