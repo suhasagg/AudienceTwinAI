@@ -390,3 +390,83 @@ All diagrams are independent proposed adaptations, not live Meta integrations, i
 **Expected outputs, failure handling and validation:** Gate on deterministic numeric replay and privacy refusal; no measured performance.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Dynamics 365 customer lifecycle and synthetic journey digital twin.** Reuse models.py, graph.py, twin.py, workflow.py and store.py. Customer Insights interactions and Microsoft Advertising reports can inform explicit synthetic parameters only, not inferred member-level targeting.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Lifecycle state transition model
+
+![AudienceTwinAI: Lifecycle state transition model](docs/graphics/microsoft-azure/01-lifecycle-state-transition-model.svg)
+
+**Concept and step-by-step workflow:** Simulate competing daily transitions for a fixed eligible cohort. Converted and churned states are terminal; preserve population and validate probabilities.
+
+**Diagram reading guide:** Inactive → Engaged; Inactive → Churned; Engaged → Converted; Engaged → Churned; Converted → Terminal count audit; Churned → Terminal count audit. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse twin.py lifecycle engine; label hypothetical Customer Insights trigger/journey or advertising exposure as bounded intervention input, not observed state transition.
+
+**Expected outputs, failure handling and validation:** Test absorbing states and exact conservation; no causal inference from interaction reports.
+
+### 02. Customer Insights intervention alternatives
+
+![AudienceTwinAI: Customer Insights intervention alternatives](docs/graphics/microsoft-azure/02-customer-insights-intervention-alternatives.svg)
+
+**Concept and step-by-step workflow:** Compare baseline and hypothetical journey/ad exposure under shared seed, cohort and budget; compute contribution quantiles using explicit assumptions.
+
+**Diagram reading guide:** Fixed synthetic cohort → No intervention; Fixed synthetic cohort → Journey message scenario; Fixed synthetic cohort → Advertising scenario; No intervention → Paired comparison; Journey message scenario → Paired comparison; Advertising scenario → Paired comparison. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse twin.py paired simulation; extend intervention vocabulary and parameter/source metadata in models.py.
+
+**Expected outputs, failure handling and validation:** Identical treatments yield zero delta; no actual journey activation or message delivery.
+
+### 03. Business-unit consent boundary
+
+![AudienceTwinAI: Business-unit consent boundary](docs/graphics/microsoft-azure/03-business-unit-consent-boundary.svg)
+
+**Concept and step-by-step workflow:** Resolve business-unit scope, intersect historical/current permission, suppress small counts and complements before simulation results are exposed.
+
+**Diagram reading guide:** Segment reference → Business-unit scope; Business-unit scope → Event-time consent; Business-unit scope → Current consent; Event-time consent → Eligible cohort; Current consent → Eligible cohort. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse temporal graph eligibility and policy; add authoritative Dataverse/Customer Insights consent mapping where allowed.
+
+**Expected outputs, failure handling and validation:** Wrong unit, revoked or missing consent denies; no membership inferred from segment metadata.
+
+### 04. Aggregate parameter preparation
+
+![AudienceTwinAI: Aggregate parameter preparation](docs/graphics/microsoft-azure/04-aggregate-parameter-preparation.svg)
+
+**Concept and step-by-step workflow:** Read separate authorized aggregate sources, normalize event/report dates, goal definitions and currency, review any parameter calibration before generating synthetic inputs.
+
+**Diagram reading guide:** Customer Insights aggregate → Metric definitions; Advertising goal report → Metric definitions; Metric definitions → Assumption review; Assumption review → Synthetic snapshot. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add read-only adapters beside adobe.py and store.py atomic import; preserve observed metrics separately from modeled probabilities.
+
+**Expected outputs, failure handling and validation:** Reject mismatched grain and unsupported joins; no individual identity matching.
+
+### 05. Replay and evidence verification
+
+![AudienceTwinAI: Replay and evidence verification](docs/graphics/microsoft-azure/05-replay-and-evidence-verification.svg)
+
+**Concept and step-by-step workflow:** Replay seeded transitions independently of evidence/consent audit, wait for both, compare metrics and source IDs, then render modeled outcomes.
+
+**Diagram reading guide:** Pinned twin request → Numerical replay; Pinned twin request → Evidence and consent audit; Numerical replay → Evaluator; Evidence and consent audit → Evaluator; Evaluator → Cited report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse native workflow.py barrier and retry; pin all source revisions and random inputs before dispatch.
+
+**Expected outputs, failure handling and validation:** Test corrupt result and missing audit; fail closed after bounded retry.
+
+### 06. Twin evaluation design
+
+![AudienceTwinAI: Twin evaluation design](docs/graphics/microsoft-azure/06-twin-evaluation-design.svg)
+
+**Concept and step-by-step workflow:** Use known synthetic fixtures to check lifecycle conservation, deterministic replay, consent eligibility, budget and uncertainty output.
+
+**Diagram reading guide:** Synthetic cohorts → Zero treatment; Synthetic cohorts → Revoked consent; Synthetic cohorts → Budget constraint; Zero treatment → Invariant report; Revoked consent → Invariant report; Budget constraint → Invariant report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing tests with mock Customer Insights segment/interaction metadata and Advertising report values.
+
+**Expected outputs, failure handling and validation:** No calibrated forecast or empirical uplift; report model assumptions and limits.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
